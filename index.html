@@ -2,11 +2,50 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CHESS PLAY: juega al ajedrez con amigos, bots y jugadores en línea.">
-  <title>CHESS PLAY</title>
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>CHESS PLAY - Juega al ajedrez gratis en línea</title>
+
+  <meta name="description"
+        content="Juega al ajedrez gratis con tus amigos, desafía a Bobby, Patrick y Juan o compite contra jugadores de todo el mundo. ¡Demuestra tus habilidades en CHESS PLAY!">
+
+  <meta name="robots" content="index, follow">
+
+  <meta name="theme-color" content="#101827">
+
+  <meta name="author" content="CHESS PLAY">
+
+  <link rel="canonical"
+        href="https://lucaesca5-max.github.io/chess-play/">
+
+  <!-- LOGO OFICIAL -->
+
+  <link rel="icon"
+        type="image/svg+xml"
+        href="./favicon.svg">
+
+  <!-- INFORMACIÓN PARA COMPARTIR -->
+
+  <meta property="og:title"
+        content="CHESS PLAY - Juega al ajedrez gratis en línea">
+
+  <meta property="og:description"
+        content="Juega con amigos, desafía a tres bots y compite en partidas de ajedrez en línea.">
+
+  <meta property="og:url"
+        content="https://lucaesca5-max.github.io/chess-play/">
+
+  <meta property="og:type"
+        content="website">
+
+  <!-- CSS -->
+
   <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
@@ -14,11 +53,21 @@
 <div class="app">
 
   <!-- MENÚ PRINCIPAL -->
+
   <section id="menu" class="screen menu-screen">
+
+    <img
+      src="./favicon.svg"
+      alt="Logo oficial de CHESS PLAY"
+      width="125"
+      height="125"
+    >
 
     <h1>♟ CHESS PLAY</h1>
 
-    <p class="subtitle">¡Juega al ajedrez!</p>
+    <p class="subtitle">
+      ¡Juega al ajedrez gratis en línea!
+    </p>
 
     <button id="friendMode" class="main-button" type="button">
       👥 Jugar con un amigo
@@ -39,6 +88,7 @@
   </section>
 
   <!-- MENÚ EN LÍNEA -->
+
   <section id="onlineMenu" class="screen" hidden>
 
     <h2>🌎 JUGAR EN LÍNEA</h2>
@@ -53,7 +103,7 @@
         type="text"
         id="gameLink"
         readonly
-        value=""
+        value="https://lucaesca5-max.github.io/chess-play/"
       >
 
       <button
@@ -65,8 +115,8 @@
       </button>
 
       <p>
-        Envía este enlace a tus amigos para que puedan entrar
-        desde otro dispositivo o lugar.
+        Envía este enlace a tus amigos para que puedan
+        entrar desde otro dispositivo o lugar.
       </p>
 
     </div>
@@ -88,7 +138,9 @@
 
       <h3>👥 Estado de jugadores</h3>
 
-      <p id="onlinePlayerCount">0 jugadores disponibles</p>
+      <p id="onlinePlayerCount">
+        0 jugadores disponibles
+      </p>
 
       <p id="onlineStatus" role="status">
         No hay suficientes personas para jugar en este momento.
@@ -107,6 +159,7 @@
   </section>
 
   <!-- SELECCIÓN DE BOTS -->
+
   <section id="eloMenu" class="screen" hidden>
 
     <h2>ELIGE TU OPONENTE</h2>
@@ -114,6 +167,7 @@
     <div class="bots-container">
 
       <!-- BOBBY -->
+
       <button
         class="elo-button bot-card"
         data-elo="100"
@@ -133,6 +187,7 @@
       </button>
 
       <!-- PATRICK -->
+
       <button
         class="elo-button bot-card"
         data-elo="500"
@@ -152,6 +207,7 @@
       </button>
 
       <!-- JUAN -->
+
       <button
         class="elo-button bot-card"
         data-elo="1000"
@@ -183,6 +239,7 @@
   </section>
 
   <!-- CONFIGURACIÓN -->
+
   <section id="settingsMenu" class="screen" hidden>
 
     <h2>⚙️ CONFIGURACIÓN</h2>
@@ -323,6 +380,7 @@
   </section>
 
   <!-- PANTALLA DE PARTIDA -->
+
   <section id="gameScreen" class="screen" hidden>
 
     <h2 id="gameModeTitle">CHESS PLAY</h2>
@@ -330,6 +388,7 @@
     <p id="selectedElo"></p>
 
     <!-- PERFIL DEL BOT -->
+
     <div id="botProfile" class="bot-profile" hidden>
 
       <img
@@ -349,6 +408,7 @@
     </div>
 
     <!-- RELOJES -->
+
     <div id="clockDisplay" hidden>
 
       <div class="clock" id="whiteClock">
@@ -362,11 +422,13 @@
     </div>
 
     <!-- ESTADO -->
+
     <p id="status" role="status">
       JUEGAN BLANCAS
     </p>
 
     <!-- TABLERO -->
+
     <div class="board-area">
 
       <div
@@ -405,7 +467,8 @@
 
     </div>
 
-    <!-- HISTORIAL -->
+    <!-- HISTORIAL DE JUGADAS -->
+
     <div id="moveHistory" class="move-history">
 
       <h3>📋 Historial de jugadas</h3>
@@ -421,6 +484,7 @@
     </div>
 
     <!-- CONTROLES -->
+
     <div class="game-controls">
 
       <button id="restart" type="button">
@@ -442,9 +506,11 @@
 </div>
 
 <!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- JAVASCRIPT DE CHESS PLAY -->
+
 <script src="./script.js"></script>
 
 </body>
