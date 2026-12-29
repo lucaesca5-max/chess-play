@@ -2,7 +2,7 @@
   "use strict";
 
   // ==========================================
-  // CHESS PLAY - CP-007: FINAL DE PARTIDA, HISTORIAL Y TABLAS
+  // CHESS PLAY - CP-008: COLOR DE LAS PIEZAS CON AMIGOS Y BOTS
   // ==========================================
 
   const SUPABASE_URL = "https://kwmrpgizzdarlxcilefd.supabase.co";
@@ -521,6 +521,18 @@
   // 4. TABLERO, SONIDOS Y MOVIMIENTOS
   // ==========================================
 
+  function orientCoordinates(flipped) {
+    const ranks = flipped ? "12345678" : "87654321";
+    const files = flipped ? "hgfedcba" : "abcdefgh";
+
+    document.querySelectorAll("#rankCoordinates span").forEach((label, i) => {
+      if (label.textContent !== ranks[i]) label.textContent = ranks[i];
+    });
+    document.querySelectorAll("#fileCoordinates span").forEach((label, i) => {
+      if (label.textContent !== files[i]) label.textContent = files[i];
+    });
+  }
+
   function renderBoard() {
     const boardElement = getBoardElement();
     if (!boardElement || !game) return;
@@ -528,7 +540,9 @@
     boardElement.innerHTML = "";
 
     const position = game.board();
-    const flipped = mode !== "friend" && playerColor === "b";
+    // En línea, playerColor sigue siendo el color asignado por el servidor.
+    const flipped = playerColor === "b";
+    orientCoordinates(flipped);
 
     for (let row = 0; row < 8; row++) {
       for (let col = 0; col < 8; col++) {
@@ -2324,21 +2338,32 @@
   // ==========================================
 
   function initializeSettings() {
-    document.querySelectorAll(".color-option")
-      .forEach(button => {
-        button.addEventListener("click", () => {
-          settingsColor =
-            button.dataset.color || "random";
+    const colors = document.querySelectorAll("#settingsMenu .color-option");
+    const colorGroup = colors[0]?.closest(".option-group");
 
-          document.querySelectorAll(".color-option")
-            .forEach(item => {
-              item.classList.toggle(
-                "active",
-                item === button
-              );
-            });
-        });
+    if (colorGroup && !$("colorNote")) {
+      const note = document.createElement("p");
+      note.id = "colorNote";
+      note.className = "small-note";
+      note.textContent = "Los colores solo se pueden elegir con amigos y con bots.";
+      colorGroup.before(note);
+    }
+
+    function showSelectedColor() {
+      colors.forEach(button => {
+        const selected = button.dataset.color === settingsColor;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
       });
+    }
+
+    colors.forEach(button => {
+      button.addEventListener("click", () => {
+        settingsColor = button.dataset.color || "random";
+        showSelectedColor();
+      });
+    });
+    showSelectedColor();
 
     document.querySelectorAll(".time-option")
       .forEach(button => {
@@ -2472,7 +2497,7 @@
           );
 
           if ([100, 500, 1000].includes(elo)) {
-            startGame("bot", elo, "w");
+            startGame("bot", elo);
           }
         });
       });
