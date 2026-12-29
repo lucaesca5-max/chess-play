@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CHESS PLAY: juega al ajedrez con amigos, bots y jugadores en línea.">
+  <title>CHESS PLAY</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- MENÚ PRINCIPAL -->
+  <section id="menu" class="screen menu-screen">
+
+    <h1>♟ CHESS PLAY</h1>
+
+    <p class="subtitle">¡Juega al ajedrez!</p>
+
+    <button id="friendMode" class="main-button" type="button">
+      👥 Jugar con un amigo
+    </button>
+
+    <button id="botMode" class="main-button" type="button">
+      🤖 Jugar contra un bot
+    </button>
+
+    <button id="onlineButton" class="main-button" type="button">
+      🌎 Jugar en línea
+    </button>
+
+    <button id="settingsButton" class="secondary-button" type="button">
+      ⚙️ Configuración
+    </button>
+
+  </section>
+
+  <!-- MENÚ EN LÍNEA -->
+  <section id="onlineMenu" class="screen" hidden>
+
+    <h2>🌎 JUGAR EN LÍNEA</h2>
+
+    <p>¡Juega ajedrez con personas de todo el mundo!</p>
+
+    <div class="online-link-box">
+
+      <h3>🔗 Enlace de CHESS PLAY</h3>
+
+      <input
+        type="text"
+        id="gameLink"
+        readonly
+        value=""
+      >
+
+      <button
+        id="copyGameLink"
+        class="secondary-button"
+        type="button"
+      >
+        📋 COPIAR ENLACE
+      </button>
+
+      <p>
+        Envía este enlace a tus amigos para que puedan entrar
+        desde otro dispositivo o lugar.
+      </p>
+
+    </div>
+
+    <div class="online-start-box">
+
+      <button
+        id="findOpponent"
+        class="online-start-button"
+        type="button"
+      >
+        ♟ EMPEZAR
+        <span>Buscar una persona para jugar</span>
+      </button>
+
+    </div>
+
+    <div class="online-status-box">
+
+      <h3>👥 Estado de jugadores</h3>
+
+      <p id="onlinePlayerCount">0 jugadores disponibles</p>
+
+      <p id="onlineStatus" role="status">
+        No hay suficientes personas para jugar en este momento.
+      </p>
+
+    </div>
+
+    <button
+      id="backFromOnline"
+      class="secondary-button"
+      type="button"
+    >
+      ⬅ VOLVER
+    </button>
+
+  </section>
+
+  <!-- SELECCIÓN DE BOTS -->
+  <section id="eloMenu" class="screen" hidden>
+
+    <h2>ELIGE TU OPONENTE</h2>
+
+    <div class="bots-container">
+
+      <!-- BOBBY -->
+      <button
+        class="elo-button bot-card"
+        data-elo="100"
+        type="button"
+      >
+
+        <img
+          class="bot-avatar"
+          src="https://kwmrpgizzdarlxcilefd.supabase.co/storage/v1/object/public/bot-images/Bobby"
+          alt="Bobby"
+        >
+
+        <span class="bot-name">Bobby</span>
+        <span class="bot-elo">100 ELO</span>
+        <small class="bot-level">Novato</small>
+
+      </button>
+
+      <!-- PATRICK -->
+      <button
+        class="elo-button bot-card"
+        data-elo="500"
+        type="button"
+      >
+
+        <img
+          class="bot-avatar"
+          src="https://kwmrpgizzdarlxcilefd.supabase.co/storage/v1/object/public/bot-images/Patrick"
+          alt="Patrick"
+        >
+
+        <span class="bot-name">Patrick</span>
+        <span class="bot-elo">500 ELO</span>
+        <small class="bot-level">Principiante</small>
+
+      </button>
+
+      <!-- JUAN -->
+      <button
+        class="elo-button bot-card"
+        data-elo="1000"
+        type="button"
+      >
+
+        <img
+          class="bot-avatar"
+          src="https://kwmrpgizzdarlxcilefd.supabase.co/storage/v1/object/public/bot-images/Juan"
+          alt="Juan"
+        >
+
+        <span class="bot-name">Juan</span>
+        <span class="bot-elo">1000 ELO</span>
+        <small class="bot-level">Intermedio</small>
+
+      </button>
+
+    </div>
+
+    <button
+      id="backFromElo"
+      class="secondary-button"
+      type="button"
+    >
+      ⬅ Volver
+    </button>
+
+  </section>
+
+  <!-- CONFIGURACIÓN -->
+  <section id="settingsMenu" class="screen" hidden>
+
+    <h2>⚙️ CONFIGURACIÓN</h2>
+
+    <h3>Sonido</h3>
+
+    <button
+      id="sound"
+      class="secondary-button"
+      type="button"
+      aria-pressed="true"
+    >
+      🔊 Sonido: SÍ
+    </button>
+
+    <div id="volumeContainer">
+
+      <label for="volume">🔉 Volumen</label>
+
+      <input
+        type="range"
+        id="volume"
+        min="0"
+        max="100"
+        value="50"
+      >
+
+      <span id="volumeValue">50%</span>
+
+    </div>
+
+    <h3>Color de las piezas</h3>
+
+    <div class="option-group">
+
+      <button
+        class="color-option"
+        data-color="random"
+        type="button"
+      >
+        Aleatorio
+      </button>
+
+      <button
+        class="color-option"
+        data-color="white"
+        type="button"
+      >
+        Blancas
+      </button>
+
+      <button
+        class="color-option"
+        data-color="black"
+        type="button"
+      >
+        Negras
+      </button>
+
+    </div>
+
+    <h3>Tiempo</h3>
+
+    <p class="small-note">
+      El tiempo configurable solo está habilitado con amigos.
+    </p>
+
+    <div class="option-group">
+
+      <button
+        class="time-option"
+        data-time="none"
+        type="button"
+      >
+        Sin tiempo
+      </button>
+
+      <button
+        class="time-option"
+        data-time="timed"
+        type="button"
+      >
+        Con tiempo
+      </button>
+
+    </div>
+
+    <div id="timeOptions" hidden>
+
+      <h3>Duración</h3>
+
+      <div class="option-group">
+
+        <button
+          class="clock-option"
+          data-minutes="10"
+          type="button"
+        >
+          10:00
+        </button>
+
+        <button
+          class="clock-option"
+          data-minutes="5"
+          type="button"
+        >
+          5:00
+        </button>
+
+        <button
+          class="clock-option"
+          data-minutes="3"
+          type="button"
+        >
+          3:00
+        </button>
+
+        <button
+          class="clock-option"
+          data-minutes="1"
+          type="button"
+        >
+          1:00
+        </button>
+
+      </div>
+
+    </div>
+
+    <button
+      id="backFromSettings"
+      class="secondary-button"
+      type="button"
+    >
+      ⬅ Volver
+    </button>
+
+  </section>
+
+  <!-- PANTALLA DE PARTIDA -->
+  <section id="gameScreen" class="screen" hidden>
+
+    <h2 id="gameModeTitle">CHESS PLAY</h2>
+
+    <p id="selectedElo"></p>
+
+    <!-- PERFIL DEL BOT -->
+    <div id="botProfile" class="bot-profile" hidden>
+
+      <img
+        id="botProfileImage"
+        class="bot-profile-image"
+        alt=""
+      >
+
+      <div class="bot-profile-info">
+
+        <strong id="botProfileName"></strong>
+
+        <span id="botProfileLevel"></span>
+
+      </div>
+
+    </div>
+
+    <!-- RELOJES -->
+    <div id="clockDisplay" hidden>
+
+      <div class="clock" id="whiteClock">
+        10:00
+      </div>
+
+      <div class="clock" id="blackClock">
+        10:00
+      </div>
+
+    </div>
+
+    <!-- ESTADO -->
+    <p id="status" role="status">
+      JUEGAN BLANCAS
+    </p>
+
+    <!-- TABLERO -->
+    <div class="board-area">
+
+      <div
+        class="rank-coordinates"
+        id="rankCoordinates"
+      >
+        <span>8</span>
+        <span>7</span>
+        <span>6</span>
+        <span>5</span>
+        <span>4</span>
+        <span>3</span>
+        <span>2</span>
+        <span>1</span>
+      </div>
+
+      <div class="board-container">
+
+        <div id="board"></div>
+
+        <div
+          class="file-coordinates"
+          id="fileCoordinates"
+        >
+          <span>a</span>
+          <span>b</span>
+          <span>c</span>
+          <span>d</span>
+          <span>e</span>
+          <span>f</span>
+          <span>g</span>
+          <span>h</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- HISTORIAL -->
+    <div id="moveHistory" class="move-history">
+
+      <h3>📋 Historial de jugadas</h3>
+
+      <div id="moveList" class="move-list">
+
+        <p class="empty-history">
+          Todavía no hay jugadas.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="game-controls">
+
+      <button id="restart" type="button">
+        🔄 Reiniciar
+      </button>
+
+      <button id="undo" type="button">
+        ↩️ Deshacer
+      </button>
+
+      <button id="backToMenu" type="button">
+        🏠 Menú
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- JAVASCRIPT DE CHESS PLAY -->
+<script src="./script.js"></script>
+
+</body>
+</html>
