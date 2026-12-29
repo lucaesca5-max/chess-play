@@ -1,0 +1,977 @@
+
+/* ==========================================
+   CHESS PLAY - CP-005
+   ESTILO GENERAL
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: #101827;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid #e4bd62;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   MENÚS
+========================================== */
+
+#menu,
+#eloMenu,
+#settingsMenu,
+#onlineMenu,
+#gameScreen {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #e4bd62;
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #e4bd62;
+}
+
+#menu button,
+#eloMenu button,
+#settingsMenu button,
+#onlineMenu button,
+.game-controls button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 12px auto;
+  padding: 14px;
+  border: 1px solid #536782;
+  border-radius: 9px;
+  background: #263954;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#menu button:hover,
+#eloMenu button:hover,
+#settingsMenu button:hover,
+#onlineMenu button:hover,
+.game-controls button:hover {
+  background: #385477;
+  transform: translateY(-2px);
+}
+
+button.active,
+button.selected {
+  background: #a98132 !important;
+  border-color: #e4bd62 !important;
+  color: white;
+}
+
+.subtitle {
+  color: #d6deeb;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   SELECCIÓN DE BOTS
+========================================== */
+
+#eloMenu {
+  max-width: 750px;
+}
+
+#eloMenu h2 {
+  margin-bottom: 28px;
+}
+
+.bots-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+  margin: 20px auto 30px;
+}
+
+#eloMenu .bot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 245px;
+  margin: 0;
+  padding: 15px 10px;
+  background: linear-gradient(
+    145deg,
+    #263954,
+    #17243a
+  );
+  border: 2px solid #536782;
+  border-radius: 18px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#eloMenu .bot-card:hover {
+  border-color: #e4bd62;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(228, 189, 98, 0.18);
+  background: #304969;
+}
+
+#eloMenu .bot-card:active {
+  transform: scale(0.97);
+}
+
+/* IMÁGENES DE LOS BOTS */
+
+.bot-avatar {
+  display: block;
+  width: 100%;
+  max-width: 130px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 15px;
+  border: 2px solid #e4bd62;
+  background: #17243a;
+  padding: 4px;
+  margin-bottom: 3px;
+}
+
+.bot-name {
+  color: #e4bd62;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.bot-elo {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.bot-level {
+  display: block;
+  color: #b8c6da;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* COLORES DE CADA NIVEL */
+
+.bot-card[data-elo="100"] {
+  border-bottom: 4px solid #65bd83 !important;
+}
+
+.bot-card[data-elo="500"] {
+  border-bottom: 4px solid #5e9ee8 !important;
+}
+
+.bot-card[data-elo="1000"] {
+  border-bottom: 4px solid #e4bd62 !important;
+}
+
+/* ==========================================
+   PERFIL DEL BOT DURANTE LA PARTIDA
+========================================== */
+
+.bot-profile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 360px;
+  margin: 12px auto 20px;
+  padding: 12px;
+  background: linear-gradient(
+    145deg,
+    #263954,
+    #17243a
+  );
+  border: 1px solid #536782;
+  border-radius: 15px;
+}
+
+.bot-profile-image {
+  display: block;
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+  background: #17243a;
+  border: 2px solid #e4bd62;
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.bot-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+#botProfileName {
+  color: #e4bd62;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+#botProfileLevel {
+  color: #d6deeb;
+  font-size: 13px;
+}
+
+/* ==========================================
+   JUGAR EN LÍNEA
+========================================== */
+
+#onlineMenu {
+  width: min(100%, 550px);
+  margin: 25px auto;
+  text-align: center;
+  padding: 25px 18px;
+}
+
+#onlineMenu h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#onlineMenu > p {
+  color: #d6deeb;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+#onlineMenu label {
+  display: block;
+  margin: 20px 0 8px;
+  color: #e4bd62;
+  font-weight: bold;
+}
+
+.online-link-box {
+  background: rgba(120, 120, 120, 0.12);
+  border: 1px solid rgba(150, 150, 150, 0.3);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 25px;
+}
+
+.online-link-box h3 {
+  color: #e4bd62;
+  margin-top: 0;
+  font-size: 18px;
+}
+
+#gameLink {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 10px;
+  padding: 12px;
+  border: 1px solid #536782;
+  border-radius: 9px;
+  background: #17243a;
+  color: white;
+  font-size: 13px;
+  text-align: center;
+}
+
+#onlineMenu .online-description {
+  max-width: 450px;
+  margin: 20px auto;
+  font-size: 15px;
+}
+
+#onlineMenu button {
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+#onlineMenu button:hover {
+  transform: scale(1.025);
+  opacity: 0.9;
+}
+
+.online-link-box .secondary-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.online-link-box p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* BOTÓN EMPEZAR */
+
+.online-start-box {
+  margin: 25px 0;
+}
+
+#onlineMenu .online-start-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 90px;
+  background: #176b45;
+  color: white;
+  border: 1px solid #248854;
+  border-radius: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 5px 0 #0d482e;
+}
+
+#onlineMenu .online-start-button:hover {
+  background: #208456;
+}
+
+.online-start-button span {
+  font-size: 13px;
+  font-weight: normal;
+}
+
+/* ESTADO DE JUGADORES */
+
+.online-status-box {
+  background: rgba(120, 120, 120, 0.12);
+  border: 1px solid #344765;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.online-status-box h3 {
+  color: #e4bd62;
+  font-size: 17px;
+  margin-top: 0;
+}
+
+#onlinePlayerCount {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#onlineStatus {
+  min-height: 24px;
+  color: #e4bd62 !important;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+#onlinePresenceStatus {
+  max-width: 540px;
+  margin: 12px auto;
+  padding: 10px;
+  color: #d6deeb;
+  background: #17243a;
+  border: 1px solid #344765;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+#backFromOnline {
+  padding: 11px 22px;
+  font-size: 14px;
+}
+
+/* ==========================================
+   CONFIGURACIÓN
+========================================== */
+
+#settingsMenu h3 {
+  margin-top: 25px;
+  color: #e4bd62;
+}
+
+#settingsMenu label {
+  display: block;
+  margin: 15px;
+  color: #e4bd62;
+  font-weight: bold;
+}
+
+#volumeContainer {
+  margin: 20px auto;
+}
+
+#volume {
+  width: 80%;
+  max-width: 280px;
+  accent-color: #e4bd62;
+}
+
+#volumeValue {
+  display: inline-block;
+  min-width: 40px;
+  color: #ffffff;
+}
+
+#timeOptions {
+  margin-top: 15px;
+}
+
+.small-note {
+  color: #aebbd0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.option-group {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   PANTALLA DE JUEGO
+========================================== */
+
+#gameScreen {
+  max-width: 750px;
+}
+
+#gameModeTitle {
+  color: #e4bd62;
+  font-size: 25px;
+}
+
+#selectedElo {
+  color: #aebbd0;
+  margin-bottom: 15px;
+}
+
+#status {
+  min-height: 25px;
+  margin: 15px auto;
+  color: #e4bd62;
+  font-weight: bold;
+}
+
+/* ==========================================
+   RELOJES
+========================================== */
+
+#clockDisplay {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 15px auto;
+}
+
+#whiteClock,
+#blackClock {
+  min-width: 100px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #263954;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+#whiteClock {
+  border: 1px solid #d6deeb;
+}
+
+#blackClock {
+  border: 1px solid #536782;
+  background: #0d1420;
+}
+
+/* ==========================================
+   TABLERO DE AJEDREZ
+========================================== */
+
+.board-area {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  max-width: 540px;
+  margin: 15px auto 25px;
+}
+
+.board-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 3px solid #344765;
+  border-radius: 3px;
+}
+
+/* CASILLAS */
+
+.square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.square.light {
+  background: #e8d8b5;
+}
+
+.square.dark {
+  background: #78916c;
+}
+
+.square.selected {
+  background: #e8c34f !important;
+}
+
+.square.possible::after {
+  content: "";
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.35);
+}
+
+.square:hover {
+  filter: brightness(1.12);
+}
+
+/* PIEZAS */
+
+.chess-piece {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(25px, 6vw, 48px);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.piece-white {
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 2px #333,
+    1px 1px 2px #333,
+    0 2px 3px #333;
+}
+
+.piece-black {
+  color: #171717;
+  text-shadow: 0 1px 1px #ffffff;
+}
+
+/* ==========================================
+   COORDENADAS
+========================================== */
+
+.rank-coordinates {
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: 18px;
+  flex-shrink: 0;
+  margin-bottom: 22px;
+  color: #d6b45c;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.file-coordinates {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: center;
+  justify-items: center;
+  height: 22px;
+  color: #d6b45c;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ==========================================
+   HISTORIAL DE JUGADAS
+========================================== */
+
+.move-history {
+  width: 100%;
+  max-width: 540px;
+  margin: 20px auto;
+  padding: 15px;
+  background: #17243a;
+  border: 1px solid #344765;
+  border-radius: 12px;
+  color: white;
+  text-align: left;
+}
+
+.move-history h3 {
+  margin: 0 0 12px;
+  color: #e4bd62;
+  font-size: 17px;
+}
+
+.move-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.move-entry {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px;
+  background: #263954;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.move-entry strong {
+  color: #e4bd62;
+}
+
+.empty-history {
+  grid-column: 1 / -1;
+  color: #aebbd0;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ==========================================
+   CONTROLES DE PARTIDA
+========================================== */
+
+.game-controls {
+  width: 100%;
+  max-width: 540px;
+  margin: 20px auto;
+}
+
+.game-controls button {
+  display: inline-block;
+  width: auto;
+  min-width: 110px;
+  margin: 5px;
+}
+
+#onlineResignButton {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#onlineResignButton:hover {
+  background: #d92d20;
+}
+
+/* ==========================================
+   ME GUSTA / NO ME GUSTA
+========================================== */
+
+.vote-panel,
+#votePanel {
+  max-width: 430px;
+  margin: 15px auto;
+  padding: 12px;
+}
+
+.vote-panel h2,
+.vote-panel h3,
+#votePanel h2 {
+  color: #e4bd62;
+  font-size: 17px;
+}
+
+#menu .vote-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#menu .vote-buttons button {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+#voteMessage {
+  color: #d6deeb;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TABLETAS Y PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 600px) {
+
+  .bots-container {
+    gap: 10px;
+  }
+
+  #eloMenu .bot-card {
+    min-height: 200px;
+    padding: 10px 6px;
+    gap: 7px;
+  }
+
+  .bot-avatar {
+    max-width: 105px;
+  }
+
+  .bot-name {
+    font-size: 18px;
+  }
+
+  .bot-elo {
+    font-size: 13px;
+  }
+
+  .bot-level {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   TELÉFONOS
+========================================== */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 8px;
+  }
+
+  #menu,
+  #eloMenu,
+  #settingsMenu,
+  #onlineMenu,
+  #gameScreen {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  #gameModeTitle {
+    font-size: 21px;
+  }
+
+  .bots-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #eloMenu .bot-card {
+    min-height: 175px;
+    padding: 8px 4px;
+    border-radius: 12px;
+  }
+
+  .bot-avatar {
+    max-width: 90px;
+    border-radius: 10px;
+  }
+
+  .bot-name {
+    font-size: 15px;
+  }
+
+  .bot-elo {
+    font-size: 12px;
+  }
+
+  .bot-level {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .bot-profile {
+    max-width: 290px;
+    padding: 9px;
+    gap: 10px;
+  }
+
+  .bot-profile-image {
+    width: 65px;
+    height: 65px;
+  }
+
+  #botProfileName {
+    font-size: 18px;
+  }
+
+  #botProfileLevel {
+    font-size: 12px;
+  }
+
+  #clockDisplay {
+    gap: 15px;
+  }
+
+  #whiteClock,
+  #blackClock {
+    min-width: 90px;
+    font-size: 21px;
+  }
+
+  .board-area {
+    gap: 3px;
+  }
+
+  .rank-coordinates {
+    width: 14px;
+    margin-bottom: 18px;
+    font-size: 11px;
+  }
+
+  .file-coordinates {
+    font-size: 11px;
+    height: 18px;
+  }
+
+  .chess-piece {
+    font-size: clamp(20px, 8vw, 38px);
+  }
+
+  .move-history {
+    padding: 10px;
+  }
+
+  .move-list {
+    grid-template-columns: 1fr;
+  }
+
+  .game-controls button {
+    min-width: 90px;
+    font-size: 14px;
+  }
+
+  #onlineMenu h2 {
+    font-size: 23px;
+  }
+
+  .online-link-box {
+    padding: 12px;
+  }
+}
+
+/* ==========================================
+   PANTALLAS MUY PEQUEÑAS
+========================================== */
+
+@media (max-width: 340px) {
+
+  .bots-container {
+    grid-template-columns: 1fr;
+    max-width: 220px;
+  }
+
+  #eloMenu .bot-card {
+    min-height: 185px;
+  }
+
+  .bot-avatar {
+    max-width: 110px;
+  }
+
+  .bot-name {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  button,
+  .bot-card {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   FIN DEL CSS - CHESS PLAY CP-005
+========================================== */
