@@ -1,8 +1,8 @@
-
+(() => {
   "use strict";
 
   // ==========================================
-  // CHESS PLAY - CP-006.2: BÚSQUEDA EN LÍNEA DE 10 SEGUNDOS
+  // CHESS PLAY - CP-006.3: PANTALLA DE RESULTADO
   // ==========================================
 
   const SUPABASE_URL = "https://kwmrpgizzdarlxcilefd.supabase.co";
@@ -55,7 +55,7 @@
   let onlineClockFinishing = false;
   let onlinePresenceInterval = null;
   let onlineDisconnectInterval = null;
-  let onlineReturnTimer = null;
+  let resultDialog = null;
   let onlineGameEnding = false;
   let onlineResignButton = null;
   let onlinePresenceBusy = false;
@@ -332,6 +332,7 @@
     });
 
     if (screen) screen.hidden = false;
+    if (screen !== gameScreen && resultDialog?.open) resultDialog.close();
     updateBotProfile(screen);
   }
 
@@ -411,6 +412,68 @@
     list.scrollTop = list.scrollHeight;
   }
 
+  // CP-006.3: el resultado bloquea el tablero hasta volver al menú.
+  function showGameResult(reason, winner, returnAction = backToMenu) {
+    if (!gameScreen || gameScreen.hidden) return;
+    if (!resultDialog) {
+      const style = document.createElement("style");
+      style.textContent = `
+        #cpResultDialog { box-sizing:border-box; width:min(90vw,400px); max-height:90vh;
+          overflow:auto; margin:auto; padding:28px 22px; color:#fff; background:#17243a;
+          border:2px solid #e4bd62; border-radius:20px; text-align:center;
+          box-shadow:0 20px 70px #0008; }
+        #cpResultDialog::backdrop { background:rgba(5,10,20,.72); }
+        #cpResultDialog[open] { animation:cpResultEnter .23s ease-out; }
+        #cpResultIcon { font-size:52px; line-height:1.2; }
+        #cpResultReason { color:#d6deeb; margin:12px 0 6px; font-size:18px; font-weight:700; }
+        #cpResultTitle { color:#e4bd62; font-size:clamp(23px,6vw,30px); margin:0 0 24px; }
+        #cpResultDialog[data-result="win"] #cpResultTitle { color:#86e3a8; }
+        #cpResultDialog[data-result="loss"] #cpResultTitle { color:#ffaaaa; }
+        #cpResultDialog[data-result="draw"] #cpResultTitle { color:#e4bd62; }
+        #cpResultMenu { display:block; width:100%; border:1px solid #42ad79; border-radius:12px;
+          color:white; background:#176b45; font-weight:700; font-size:16px; padding:15px 10px;
+          box-shadow:0 4px 0 #0d482e; cursor:pointer; }
+        #cpResultMenu:hover { background:#208456; }
+        #cpResultMenu:focus-visible { outline:2px solid #e4bd62; outline-offset:4px; }
+        @keyframes cpResultEnter { from {opacity:0;transform:translateY(10px) scale(.96)} to {opacity:1;transform:none} }
+        @media(prefers-reduced-motion:reduce) { #cpResultDialog[open] {animation:none} }
+      `;
+      document.head.appendChild(style);
+      resultDialog = document.createElement("dialog");
+      resultDialog.id = "cpResultDialog";
+      resultDialog.setAttribute("aria-labelledby", "cpResultTitle");
+      resultDialog.setAttribute("aria-describedby", "cpResultReason");
+      resultDialog.innerHTML = '<div id="cpResultIcon" aria-hidden="true"></div>' +
+        '<p id="cpResultReason"></p><h2 id="cpResultTitle"></h2>' +
+        '<button id="cpResultMenu" type="button">Volver al menú principal</button>';
+      resultDialog.addEventListener("cancel", event => event.preventDefault());
+      document.body.appendChild(resultDialog);
+    }
+    if (resultDialog.open) return;
+    const personal = mode === "bot" || mode === "online";
+    const myColor = mode === "online" ? onlinePlayerColor : playerColor;
+    const kind = reason === "unknown" ? "unknown" : winner === null ? "draw" :
+      !personal ? "winner" : winner === myColor ? "win" : "loss";
+    const titles = {win:"¡Ganaste la partida!",loss:"Perdiste la partida",draw:"¡Empataste!",
+      winner:winner === "w" ? "¡Ganaron las blancas!" : "¡Ganaron las negras!",unknown:"La partida ha terminado"};
+    const reasons = {checkmate:"¡Jaque mate!",draw:"Tablas",timeout:"Tiempo agotado",
+      resignation:"Rendición",abandonment:"Abandono",completed:"Partida finalizada",unknown:"Partida finalizada"};
+    resultDialog.dataset.result = kind;
+    $("cpResultIcon").textContent = kind === "win" || kind === "winner" ? "🏆" : kind === "loss" ? "♟" : kind === "draw" ? "🤝" : "♟";
+    $("cpResultReason").textContent = reasons[reason] || reasons.unknown;
+    $("cpResultTitle").textContent = kind === "draw" && !personal ? "¡Empate!" : titles[kind];
+    const button = $("cpResultMenu");
+    button.disabled = false;
+    button.onclick = async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try { await returnAction(); }
+      catch (error) { console.error("No se pudo volver al menú:", error); button.disabled = false; }
+    };
+    resultDialog.showModal();
+    button.focus();
+  }
+
   function updateGameStatus() {
     const statusElement = $("status") ||
       $("gameStatus") || $("turnStatus");
@@ -420,9 +483,11 @@
     if (game.in_checkmate()) {
       statusElement.textContent = "¡Jaque mate! Ganaron las " +
         (game.turn() === "w" ? "negras" : "blancas") + ".";
+      if (mode !== "online") showGameResult("checkmate", game.turn() === "w" ? "b" : "w");
 
     } else if (game.in_draw()) {
       statusElement.textContent = "¡Empate!";
+      if (mode !== "online") showGameResult("draw", null);
 
     } else if (game.in_check()) {
       statusElement.textContent = "¡Jaque!";
@@ -720,6 +785,7 @@
         if (status) status.textContent = whiteTime <= 0
           ? "¡Se acabó el tiempo de las blancas!"
           : "¡Se acabó el tiempo de las negras!";
+        showGameResult("timeout", whiteTime <= 0 ? "b" : "w");
       }
     }, 1000);
   }
@@ -848,10 +914,8 @@
   function stopOnlinePresence() {
     if (onlinePresenceInterval) clearInterval(onlinePresenceInterval);
     if (onlineDisconnectInterval) clearInterval(onlineDisconnectInterval);
-    if (onlineReturnTimer) clearTimeout(onlineReturnTimer);
     onlinePresenceInterval = null;
     onlineDisconnectInterval = null;
-    onlineReturnTimer = null;
   }
 
   function showOnlineEndMessage(message) {
@@ -860,17 +924,18 @@
     setOnlineStatus(message);
   }
 
-  function returnBothPlayersToMenu(message) {
+  function showConfirmedOnlineResult(message, reason, winner) {
     if (onlineGameEnding) return;
     onlineGameEnding = true;
     stopClock();
     stopOnlinePresence();
     showOnlineEndMessage(message);
-    onlineReturnTimer = setTimeout(async () => {
-      if (onlineSubscription) {
-        await supabaseClient.removeChannel(onlineSubscription);
-        onlineSubscription = null;
-      }
+    showOnlineResignButton(false);
+    showGameResult(reason, winner, async () => {
+      // La partida ya está confirmada como terminada por Supabase.
+      // No volver a declarar abandono ni depender de la red para mostrar el menú.
+      const subscription = onlineSubscription;
+      onlineSubscription = null;
       onlineGameId = null;
       onlinePlayerColor = null;
       mode = "friend";
@@ -882,20 +947,17 @@
       onlineSaving = false;
       showOnlineResignButton(false);
       setOnlineStatus("La partida terminó. Puedes buscar otro rival.");
-    }, 3500);
+      if (subscription && supabaseClient) {
+        try { await supabaseClient.removeChannel(subscription); }
+        catch (error) { console.warn("No se pudo cerrar el canal:", error); }
+      }
+    });
   }
 
   async function finishOnlineGame(reason, loserColor, staleSignal = null) {
     if (!onlineGameId || !supabaseClient || onlineGameEnding || onlineClockFinishing) return;
     onlineClockFinishing = true;
     const winnerColor = loserColor === "w" ? "b" : "w";
-    const message = reason === "resignation"
-      ? (winnerColor === onlinePlayerColor
-          ? "¡Ganaste porque tu oponente resignó!"
-          : "Resignaste. Tu oponente ganó la partida.")
-      : (winnerColor === onlinePlayerColor
-          ? "¡Ganaste porque tu oponente abandonó la partida!"
-          : "Abandonaste la partida. Tu oponente ganó.");
     const id = onlineGameId;
     try {
       let query = supabaseClient.from("online_games").update({
@@ -910,7 +972,7 @@
       if (id !== onlineGameId) return;
       if (data) {
         applyOnlineClockRow(data);
-        returnBothPlayersToMenu(message);
+        handleOnlineFinished(data);
       } else {
         const latest = await supabaseClient.from("online_games").select("*").eq("id", id).single();
         if (latest.error) throw latest.error;
@@ -1025,30 +1087,24 @@
   function handleOnlineFinished(row) {
     if (!row || row.status !== "finished" || onlineGameEnding) return;
     const pgn = String(row.pgn || "");
-    const result = pgn.match(/\[Result \"(1-0|0-1|1\/2-1\/2)\"\]/)?.[1];
-    const reason = pgn.match(/\[Termination \"(resignation|abandonment|timeout)\"\]/)?.[1];
-    const winner = result === "1-0" ? "w" : result === "0-1" ? "b" : null;
-    let message;
-    if (reason === "resignation") {
-      message = winner === onlinePlayerColor
-        ? "¡Ganaste porque tu oponente resignó!"
-        : "Resignaste. Tu oponente ganó la partida.";
-    } else if (reason === "abandonment") {
-      message = winner === onlinePlayerColor
-        ? "¡Ganaste porque tu oponente abandonó la partida!"
-        : "Abandonaste la partida. Tu oponente ganó.";
-    } else if (reason === "timeout") {
-      message = winner === onlinePlayerColor
-        ? "¡Ganaste porque tu oponente se quedó sin tiempo!"
-        : "Se te acabó el tiempo. Tu oponente ganó.";
-    } else if (winner) {
-      message = winner === onlinePlayerColor
-        ? "¡Ganaste la partida!"
-        : "La partida terminó. Ganaron las piezas " + (winner === "w" ? "blancas." : "negras.");
-    } else {
-      message = "La partida ha terminado.";
+    const results = Array.from(pgn.matchAll(/\[Result "(1-0|0-1|1\/2-1\/2)"\]/g));
+    const result = results[results.length - 1]?.[1] || pgn.trim().match(/(?:^|\s)(1-0|0-1|1\/2-1\/2)$/)?.[1];
+    const reasons = Array.from(pgn.matchAll(/\[Termination "(resignation|abandonment|timeout)"\]/g));
+    let reason = reasons[reasons.length - 1]?.[1];
+    let winner = result === "1-0" ? "w" : result === "0-1" ? "b" : null;
+    // La posición final identifica el mate aunque el PGN antiguo no incluya resultado.
+    if (!reason && game && game.in_checkmate()) {
+      reason = "checkmate";
+      winner = game.turn() === "w" ? "b" : "w";
+    } else if (!reason && (result === "1/2-1/2" || (game && game.in_draw()))) {
+      reason = "draw";
+      winner = null;
     }
-    returnBothPlayersToMenu(message);
+    if (!reason) reason = winner ? "completed" : "unknown";
+    if (winner === null && reason !== "draw") reason = "unknown";
+    const message = reason === "draw" ? "¡Empate!" : reason === "unknown" ? "La partida ha terminado." :
+      winner === onlinePlayerColor ? "¡Ganaste la partida!" : "Perdiste la partida.";
+    showConfirmedOnlineResult(message, reason, winner);
   }
 
   function createOnlineResignButton() {
@@ -1537,6 +1593,10 @@
     const now = Date.now();
     const remaining = getOnlineRemaining(now);
     const finished = game.game_over();
+    if (finished) {
+      const result = game.in_checkmate() ? (game.turn() === "w" ? "0-1" : "1-0") : "1/2-1/2";
+      game.header("Result", result);
+    }
     onlineClock.whiteMs = remaining.whiteMs;
     onlineClock.blackMs = remaining.blackMs;
     onlineClock.activeColor = game.turn();
