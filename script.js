@@ -2,7 +2,7 @@
   "use strict";
 
   // ==========================================
-  // CHESS PLAY - CP-006.3: PANTALLA DE RESULTADO
+  // CHESS PLAY - CP-006.4: EN / ES / FR
   // ==========================================
 
   const SUPABASE_URL = "https://kwmrpgizzdarlxcilefd.supabase.co";
@@ -11,6 +11,614 @@
 
   const $ = id => document.getElementById(id) ||
     Array.from(document.querySelectorAll("[id]")).find(element => element.id.trim() === id) || null;
+
+  // CP-006.4 — Internationalization. The source language remains Spanish.
+  const CP_I18N = {
+  "¡Juega al ajedrez gratis en línea!": {
+    "en": "Play chess for free online!",
+    "fr": "Jouez aux échecs gratuitement en ligne !"
+  },
+  "¡Juega al ajedrez!": {
+    "en": "Play chess!",
+    "fr": "Jouez aux échecs !"
+  },
+  "👥 Jugar con un amigo": {
+    "en": "👥 Play with a friend",
+    "fr": "👥 Jouer avec un ami"
+  },
+  "🤖 Jugar contra un bot": {
+    "en": "🤖 Play against a bot",
+    "fr": "🤖 Jouer contre un robot"
+  },
+  "🌎 Jugar en línea": {
+    "en": "🌎 Play online",
+    "fr": "🌎 Jouer en ligne"
+  },
+  "⚙️ Configuración": {
+    "en": "⚙️ Settings",
+    "fr": "⚙️ Paramètres"
+  },
+  "🌎 JUGAR EN LÍNEA": {
+    "en": "🌎 PLAY ONLINE",
+    "fr": "🌎 JOUER EN LIGNE"
+  },
+  "¡Juega ajedrez con personas de todo el mundo!": {
+    "en": "Play chess with people around the world!",
+    "fr": "Jouez aux échecs avec des personnes du monde entier !"
+  },
+  "🔗 Enlace de CHESS PLAY": {
+    "en": "🔗 CHESS PLAY link",
+    "fr": "🔗 Lien CHESS PLAY"
+  },
+  "📋 COPIAR ENLACE": {
+    "en": "📋 COPY LINK",
+    "fr": "📋 COPIER LE LIEN"
+  },
+  "Envía este enlace a tus amigos para que puedan entrar desde otro dispositivo o lugar.": {
+    "en": "Send this link to your friends so they can join from another device or location.",
+    "fr": "Envoyez ce lien à vos amis pour qu’ils puissent jouer depuis un autre appareil ou lieu."
+  },
+  "⏱️ Las partidas en línea tienen tiempo de tres minutos.": {
+    "en": "⏱️ Online games have a three-minute time limit.",
+    "fr": "⏱️ Les parties en ligne durent trois minutes par joueur."
+  },
+  "Las partidas en línea tienen tiempo de tres minutos.": {
+    "en": "Online games have a three-minute time limit.",
+    "fr": "Les parties en ligne durent trois minutes par joueur."
+  },
+  "♟ EMPEZAR": {
+    "en": "♟ START",
+    "fr": "♟ COMMENCER"
+  },
+  "Buscar una persona para jugar": {
+    "en": "Find someone to play with",
+    "fr": "Trouver un adversaire"
+  },
+  "👥 Estado de jugadores": {
+    "en": "👥 Player status",
+    "fr": "👥 État des joueurs"
+  },
+  "0 jugadores disponibles": {
+    "en": "0 players available",
+    "fr": "0 joueur disponible"
+  },
+  "No hay suficientes personas para jugar en este momento.": {
+    "en": "There are not enough players to play right now.",
+    "fr": "Il n’y a pas assez de joueurs pour jouer actuellement."
+  },
+  "⬅ VOLVER": {
+    "en": "⬅ BACK",
+    "fr": "⬅ RETOUR"
+  },
+  "⬅ Volver": {
+    "en": "⬅ Back",
+    "fr": "⬅ Retour"
+  },
+  "ELIGE TU OPONENTE": {
+    "en": "CHOOSE YOUR OPPONENT",
+    "fr": "CHOISISSEZ VOTRE ADVERSAIRE"
+  },
+  "Novato": {
+    "en": "Beginner",
+    "fr": "Novice"
+  },
+  "Principiante": {
+    "en": "Learner",
+    "fr": "Débutant"
+  },
+  "Intermedio": {
+    "en": "Intermediate",
+    "fr": "Intermédiaire"
+  },
+  "⚙️ CONFIGURACIÓN": {
+    "en": "⚙️ SETTINGS",
+    "fr": "⚙️ PARAMÈTRES"
+  },
+  "Sonido": {
+    "en": "Sound",
+    "fr": "Son"
+  },
+  "🔊 Sonido: SÍ": {
+    "en": "🔊 Sound: ON",
+    "fr": "🔊 Son : OUI"
+  },
+  "🔇 Sonido: NO": {
+    "en": "🔇 Sound: OFF",
+    "fr": "🔇 Son : NON"
+  },
+  "🔉 Volumen": {
+    "en": "🔉 Volume",
+    "fr": "🔉 Volume"
+  },
+  "Color de las piezas": {
+    "en": "Piece color",
+    "fr": "Couleur des pièces"
+  },
+  "Aleatorio": {
+    "en": "Random",
+    "fr": "Aléatoire"
+  },
+  "Blancas": {
+    "en": "White",
+    "fr": "Blancs"
+  },
+  "Negras": {
+    "en": "Black",
+    "fr": "Noirs"
+  },
+  "Tiempo": {
+    "en": "Time",
+    "fr": "Temps"
+  },
+  "El tiempo configurable solo está habilitado con amigos.": {
+    "en": "Custom time controls are available only when playing with friends.",
+    "fr": "La durée personnalisable est disponible uniquement entre amis."
+  },
+  "Sin tiempo": {
+    "en": "Untimed",
+    "fr": "Sans limite de temps"
+  },
+  "Con tiempo": {
+    "en": "Timed",
+    "fr": "Avec limite de temps"
+  },
+  "Duración": {
+    "en": "Duration",
+    "fr": "Durée"
+  },
+  "JUEGAN BLANCAS": {
+    "en": "WHITE TO MOVE",
+    "fr": "AUX BLANCS DE JOUER"
+  },
+  "📋 Historial de jugadas": {
+    "en": "📋 Move history",
+    "fr": "📋 Historique des coups"
+  },
+  "Todavía no hay jugadas.": {
+    "en": "No moves yet.",
+    "fr": "Aucun coup pour le moment."
+  },
+  "🔄 Reiniciar": {
+    "en": "🔄 Restart",
+    "fr": "🔄 Recommencer"
+  },
+  "↩️ Deshacer": {
+    "en": "↩️ Undo",
+    "fr": "↩️ Annuler"
+  },
+  "🏠 Menú": {
+    "en": "🏠 Menu",
+    "fr": "🏠 Menu"
+  },
+  "¿Te gusta CHESS PLAY?": {
+    "en": "Do you like CHESS PLAY?",
+    "fr": "Aimez-vous CHESS PLAY ?"
+  },
+  "¡Tu opinión nos ayuda a mejorar!": {
+    "en": "Your feedback helps us improve!",
+    "fr": "Votre avis nous aide à nous améliorer !"
+  },
+  "👍 Me gusta (": {
+    "en": "👍 Like (",
+    "fr": "👍 J’aime ("
+  },
+  "👎 No me gusta (": {
+    "en": "👎 Dislike (",
+    "fr": "👎 Je n’aime pas ("
+  },
+  "¡Gracias por participar!": {
+    "en": "Thanks for participating!",
+    "fr": "Merci de votre participation !"
+  },
+  "¡Gracias! Tu voto está guardado.": {
+    "en": "Thank you! Your vote has been saved.",
+    "fr": "Merci ! Votre vote a été enregistré."
+  },
+  "Guardando tu voto...": {
+    "en": "Saving your vote...",
+    "fr": "Enregistrement de votre vote…"
+  },
+  "No se pudieron actualizar los totales:": {
+    "en": "Could not update vote totals:",
+    "fr": "Impossible de mettre à jour les votes :"
+  },
+  "No se guardó tu voto:": {
+    "en": "Your vote was not saved:",
+    "fr": "Votre vote n’a pas été enregistré :"
+  },
+  "Votos no disponibles:": {
+    "en": "Voting unavailable:",
+    "fr": "Votes indisponibles :"
+  },
+  "Volver al menú principal": {
+    "en": "Return to main menu",
+    "fr": "Retour au menu principal"
+  },
+  "¡Ganaste la partida!": {
+    "en": "You won the game!",
+    "fr": "Vous avez gagné la partie !"
+  },
+  "Perdiste la partida": {
+    "en": "You lost the game",
+    "fr": "Vous avez perdu la partie"
+  },
+  "Perdiste la partida.": {
+    "en": "You lost the game.",
+    "fr": "Vous avez perdu la partie."
+  },
+  "¡Empataste!": {
+    "en": "You drew!",
+    "fr": "Vous avez fait match nul !"
+  },
+  "¡Ganaron las blancas!": {
+    "en": "White wins!",
+    "fr": "Les blancs gagnent !"
+  },
+  "¡Ganaron las negras!": {
+    "en": "Black wins!",
+    "fr": "Les noirs gagnent !"
+  },
+  "La partida ha terminado": {
+    "en": "Game over",
+    "fr": "Partie terminée"
+  },
+  "La partida ha terminado.": {
+    "en": "Game over.",
+    "fr": "La partie est terminée."
+  },
+  "¡Jaque mate!": {
+    "en": "Checkmate!",
+    "fr": "Échec et mat !"
+  },
+  "Tablas": {
+    "en": "Draw",
+    "fr": "Match nul"
+  },
+  "Tiempo agotado": {
+    "en": "Time out",
+    "fr": "Temps écoulé"
+  },
+  "Rendición": {
+    "en": "Resignation",
+    "fr": "Abandon volontaire"
+  },
+  "Abandono": {
+    "en": "Abandonment",
+    "fr": "Abandon"
+  },
+  "Partida finalizada": {
+    "en": "Game finished",
+    "fr": "Partie terminée"
+  },
+  "¡Empate!": {
+    "en": "Draw!",
+    "fr": "Match nul !"
+  },
+  "¡Jaque mate! Ganaron las negras.": {
+    "en": "Checkmate! Black wins.",
+    "fr": "Échec et mat ! Les noirs gagnent."
+  },
+  "¡Jaque mate! Ganaron las blancas.": {
+    "en": "Checkmate! White wins.",
+    "fr": "Échec et mat ! Les blancs gagnent."
+  },
+  "¡Jaque!": {
+    "en": "Check!",
+    "fr": "Échec !"
+  },
+  "Turno de las blancas": {
+    "en": "White to move",
+    "fr": "Aux blancs de jouer"
+  },
+  "Turno de las negras": {
+    "en": "Black to move",
+    "fr": "Aux noirs de jouer"
+  },
+  "Espera tu turno.": {
+    "en": "Wait for your turn.",
+    "fr": "Attendez votre tour."
+  },
+  "¡Se acabó el tiempo de las blancas!": {
+    "en": "White ran out of time!",
+    "fr": "Les blancs ont épuisé leur temps !"
+  },
+  "¡Se acabó el tiempo de las negras!": {
+    "en": "Black ran out of time!",
+    "fr": "Les noirs ont épuisé leur temps !"
+  },
+  "No se pudo confirmar el final por tiempo:": {
+    "en": "Could not confirm the timeout:",
+    "fr": "Impossible de confirmer la fin au temps :"
+  },
+  "La partida terminó. Puedes buscar otro rival.": {
+    "en": "The game has ended. You can find another opponent.",
+    "fr": "La partie est terminée. Vous pouvez chercher un autre adversaire."
+  },
+  "No se pudo terminar la partida:": {
+    "en": "Could not finish the game:",
+    "fr": "Impossible de terminer la partie :"
+  },
+  "Detección de desconexión no disponible: faltan columnas de presencia.": {
+    "en": "Disconnect detection unavailable: presence fields are missing.",
+    "fr": "Détection de déconnexion indisponible : champs de présence manquants."
+  },
+  "No se pudo confirmar tu conexión; no se declarará abandono.": {
+    "en": "Your connection could not be confirmed; abandonment will not be declared.",
+    "fr": "Votre connexion n’a pas pu être confirmée ; aucun abandon ne sera déclaré."
+  },
+  "Esperando la primera señal del rival...": {
+    "en": "Waiting for the opponent’s first connection signal...",
+    "fr": "En attente du premier signal de l’adversaire…"
+  },
+  "El rival lleva 90 segundos sin enviar señal. Comprobando abandono...": {
+    "en": "The opponent has sent no signal for 90 seconds. Checking for abandonment...",
+    "fr": "Aucun signal de l’adversaire depuis 90 secondes. Vérification de l’abandon…"
+  },
+  "Rival conectado": {
+    "en": "Opponent connected",
+    "fr": "Adversaire connecté"
+  },
+  "No se pudo comprobar la conexión:": {
+    "en": "Could not check the connection:",
+    "fr": "Impossible de vérifier la connexion :"
+  },
+  "Resignar": {
+    "en": "Resign",
+    "fr": "Abandonner"
+  },
+  "¿Seguro que quieres resignar? Tu oponente ganará.": {
+    "en": "Are you sure you want to resign? Your opponent will win.",
+    "fr": "Voulez-vous vraiment abandonner ? Votre adversaire gagnera."
+  },
+  "CHESS PLAY — CONTRA EL BOT": {
+    "en": "CHESS PLAY — VS BOT",
+    "fr": "CHESS PLAY — CONTRE LE ROBOT"
+  },
+  "CHESS PLAY — DOS JUGADORES": {
+    "en": "CHESS PLAY — TWO PLAYERS",
+    "fr": "CHESS PLAY — DEUX JOUEURS"
+  },
+  "Partida entre amigos": {
+    "en": "Game with a friend",
+    "fr": "Partie entre amis"
+  },
+  "En una partida en línea no puedes reiniciar la partida.": {
+    "en": "You cannot restart an online game.",
+    "fr": "Vous ne pouvez pas recommencer une partie en ligne."
+  },
+  "¡Enlace copiado! Puedes compartirlo.": {
+    "en": "Link copied! You can share it.",
+    "fr": "Lien copié ! Vous pouvez le partager."
+  },
+  "No se pudo copiar. Selecciona y copia el enlace.": {
+    "en": "Could not copy. Select and copy the link.",
+    "fr": "Impossible de copier. Sélectionnez et copiez le lien."
+  },
+  "🔎 Comprobando si ya tienes una partida...": {
+    "en": "🔎 Checking for an existing game...",
+    "fr": "🔎 Recherche d’une partie existante…"
+  },
+  "Encontré tu partida anterior. Volviendo a ella...": {
+    "en": "Previous game found. Rejoining...",
+    "fr": "Partie précédente trouvée. Reconnexion…"
+  },
+  "🔎 Buscando rival...": {
+    "en": "🔎 Looking for an opponent...",
+    "fr": "🔎 Recherche d’un adversaire…"
+  },
+  "¡Rival encontrado! Preparando partida...": {
+    "en": "Opponent found! Preparing game...",
+    "fr": "Adversaire trouvé ! Préparation de la partie…"
+  },
+  "No se pudo buscar rival:": {
+    "en": "Could not find an opponent:",
+    "fr": "Impossible de rechercher un adversaire :"
+  },
+  "Comprobando conexión...": {
+    "en": "Checking connection...",
+    "fr": "Vérification de la connexion…"
+  },
+  "Comprobando si hay un rival disponible...": {
+    "en": "Checking whether an opponent is available...",
+    "fr": "Vérification de la disponibilité d’un adversaire…"
+  },
+  "¡Prepárate para encontrar un rival!": {
+    "en": "Get ready to find an opponent!",
+    "fr": "Préparez-vous à trouver un adversaire !"
+  },
+  "No hay nadie disponible en línea. Puedes volver a intentarlo.": {
+    "en": "No players are available online. You can try again.",
+    "fr": "Aucun joueur disponible en ligne. Vous pouvez réessayer."
+  },
+  "No se pudo confirmar la búsqueda:": {
+    "en": "Could not confirm the search:",
+    "fr": "Impossible de confirmer la recherche :"
+  },
+  ". Inténtalo de nuevo.": {
+    "en": ". Please try again.",
+    "fr": ". Veuillez réessayer."
+  },
+  "No se pudo abrir la partida:": {
+    "en": "Could not open the game:",
+    "fr": "Impossible d’ouvrir la partie :"
+  },
+  "🌎 CHESS PLAY — EN LÍNEA": {
+    "en": "🌎 CHESS PLAY — ONLINE",
+    "fr": "🌎 CHESS PLAY — EN LIGNE"
+  },
+  "Juegas con blancas": {
+    "en": "You play White",
+    "fr": "Vous jouez les blancs"
+  },
+  "Juegas con negras": {
+    "en": "You play Black",
+    "fr": "Vous jouez les noirs"
+  },
+  "No se pudo iniciar el reloj:": {
+    "en": "Could not start the clock:",
+    "fr": "Impossible de démarrer le chronomètre :"
+  },
+  "¡Partida encontrada! ¡A jugar! Reloj de 3 minutos por jugador.": {
+    "en": "Game found! Let’s play! Three minutes per player.",
+    "fr": "Partie trouvée ! À vous de jouer ! Trois minutes par joueur."
+  },
+  "No se pudo guardar el movimiento:": {
+    "en": "Could not save the move:",
+    "fr": "Impossible d’enregistrer le coup :"
+  },
+  "No se pudo iniciar CHESS PLAY. Revisa que las bibliotecas estén cargadas.": {
+    "en": "Could not start CHESS PLAY. Check that the libraries have loaded.",
+    "fr": "Impossible de lancer CHESS PLAY. Vérifiez que les bibliothèques sont chargées."
+  },
+  "No se pudo cargar Supabase.": {
+    "en": "Could not load Supabase.",
+    "fr": "Impossible de charger Supabase."
+  },
+  "No se pudo iniciar Chess.js.": {
+    "en": "Could not start Chess.js.",
+    "fr": "Impossible de lancer Chess.js."
+  },
+  "No se pudo cargar Chess.js.": {
+    "en": "Could not load Chess.js.",
+    "fr": "Impossible de charger Chess.js."
+  },
+  "Supabase no devolvió una sesión válida.": {
+    "en": "Supabase did not return a valid session.",
+    "fr": "Supabase n’a pas renvoyé de session valide."
+  },
+  "Supabase no está disponible.": {
+    "en": "Supabase is unavailable.",
+    "fr": "Supabase est indisponible."
+  },
+  "Error desconocido": {
+    "en": "Unknown error",
+    "fr": "Erreur inconnue"
+  },
+  "Respuesta inesperada al buscar rival.": {
+    "en": "Unexpected response while finding an opponent.",
+    "fr": "Réponse inattendue lors de la recherche d’un adversaire."
+  },
+  "No se pudo confirmar el final de la búsqueda.": {
+    "en": "Could not confirm the end of the search.",
+    "fr": "Impossible de confirmer la fin de la recherche."
+  },
+  "CHESS PLAY - Juega al ajedrez gratis en línea": {
+    "en": "CHESS PLAY - Play chess for free online",
+    "fr": "CHESS PLAY - Jouez aux échecs gratuitement en ligne"
+  },
+  "Logo oficial de CHESS PLAY": {
+    "en": "Official CHESS PLAY logo",
+    "fr": "Logo officiel de CHESS PLAY"
+  }
+};
+  const CP_PREFIXES = ["No se pudieron actualizar los totales:", "No se guardó tu voto:", "Votos no disponibles:", "No se pudo confirmar el final por tiempo:", "No se pudo terminar la partida:", "No se pudo comprobar la conexión:", "No se pudo buscar rival:", "Comprobando conexión...", "No se pudo confirmar la búsqueda:", "No se pudo abrir la partida:", "No se pudo iniciar el reloj:", "No se pudo guardar el movimiento:"];
+  const CP_LANGS = ["en", "es", "fr"];
+  let cpLanguage = "en";
+  try {
+    const saved = localStorage.getItem("chessplay.language.v1");
+    if (CP_LANGS.includes(saved)) cpLanguage = saved;
+  } catch (_) { /* Storage may be disabled. */ }
+  const cpStaticTexts = new Map();
+  const cpDynamicTexts = new Map();
+  function cpNormalize(value) { return String(value).trim().replace(/\s+/g, " "); }
+  function cpTranslate(value, language = cpLanguage) {
+    const source = String(value ?? "");
+    if (language === "es") return source;
+    const key = cpNormalize(source);
+    const direct = CP_I18N[key]?.[language];
+    if (direct !== undefined) return direct;
+    let match = key.match(/^(\d+ ELO) · (Novato|Principiante|Intermedio)$/);
+    if (match) return match[1] + " · " + cpTranslate(match[2], language);
+    match = key.match(/^Rival: (.+)$/);
+    if (match) return (language === "en" ? "Opponent: " : "Adversaire : ") + match[1];
+    match = key.match(/^Rival sin señal: (\d+) s para confirmar abandono\.$/);
+    if (match) return language === "en" ? `Opponent disconnected: ${match[1]} s until abandonment is confirmed.` : `Adversaire sans signal : ${match[1]} s avant confirmation de l’abandon.`;
+    for (const prefix of CP_PREFIXES) {
+      if (key.startsWith(prefix + " ")) {
+        let detail = key.slice(prefix.length + 1);
+        const suffix = ". Inténtalo de nuevo.";
+        const retry = detail.endsWith(suffix);
+        if (retry) detail = detail.slice(0, -suffix.length);
+        // Preserve diagnostics from the backend; translate known application messages.
+        const code = detail.match(/^(\[[^\]]+\] )(.*)$/);
+        if (code) detail = code[1] + (CP_I18N[code[2]]?.[language] || code[2]);
+        else detail = CP_I18N[detail]?.[language] || detail;
+        return CP_I18N[prefix][language] + " " + detail + (retry ? CP_I18N[suffix][language] : "");
+      }
+    }
+    return source;
+  }
+  function cpSetText(element, source) {
+    if (!element) return;
+    cpDynamicTexts.set(element, String(source));
+    element.textContent = cpTranslate(source);
+  }
+  function cpTranslateStatic(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement?.closest("script,style,select,textarea")) continue;
+      if (cpStaticTexts.has(node)) continue;
+      const original = node.nodeValue;
+      if (!Object.hasOwn(CP_I18N, cpNormalize(original))) continue;
+      cpStaticTexts.set(node, original);
+      cpRenderStatic(node, original);
+    }
+  }
+  function cpRenderStatic(node, original) {
+    const translated = cpTranslate(original);
+    node.nodeValue = cpLanguage === "es" ? original :
+      (original.match(/^\s*/)?.[0] || "") + translated + (original.match(/\s*$/)?.[0] || "");
+  }
+  function cpApplyLanguage() {
+    document.documentElement.lang = cpLanguage;
+    document.title = cpTranslate("CHESS PLAY - Juega al ajedrez gratis en línea");
+    const logo = document.querySelector('#menu img[src$="favicon.svg"]');
+    if (logo) logo.alt = cpTranslate("Logo oficial de CHESS PLAY");
+    for (const [node, original] of cpStaticTexts) {
+      if (node.isConnected) cpRenderStatic(node, original);
+      else cpStaticTexts.delete(node);
+    }
+    for (const [element, source] of cpDynamicTexts) {
+      if (element.isConnected) element.textContent = cpTranslate(source);
+      else cpDynamicTexts.delete(element);
+    }
+    const select = $("cpLanguageSelect");
+    if (select) select.value = cpLanguage;
+  }
+  function cpInitializeLanguage() {
+    cpTranslateStatic(document.querySelector(".app") || document.body);
+    if (!$("cpLanguageSelect")) {
+      const style = document.createElement("style");
+      style.textContent = `#cpLanguageBar{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:8px;width:100%;max-width:750px;margin:0 auto 10px;color:#e4bd62;box-sizing:border-box;padding:4px 8px}
+        #cpLanguageSelect{font:700 16px Arial,sans-serif;color:#e4bd62;background:#17243a;border:2px solid #e4bd62;border-radius:9px;padding:10px 12px;min-height:44px;max-width:100%;cursor:pointer}
+        #cpLanguageSelect:focus-visible{outline:2px solid white;outline-offset:3px}`;
+      document.head.appendChild(style);
+      const bar = document.createElement("div");
+      bar.id = "cpLanguageBar";
+      const icon = document.createElement("span");
+      icon.textContent = "🌐";
+      icon.setAttribute("aria-hidden", "true");
+      const select = document.createElement("select");
+      select.id = "cpLanguageSelect";
+      select.setAttribute("aria-label", "Language / Idioma / Langue");
+      for (const [value, name] of [["en","English"],["es","Español"],["fr","Français"]]) {
+        const option = document.createElement("option");
+        option.value = value; option.textContent = name; select.appendChild(option);
+      }
+      bar.append(icon, select);
+      const app = document.querySelector(".app");
+      if (app) app.prepend(bar); else document.body.prepend(bar);
+      select.addEventListener("change", () => {
+        if (!CP_LANGS.includes(select.value)) return;
+        cpLanguage = select.value;
+        try { localStorage.setItem("chessplay.language.v1", cpLanguage); } catch (_) {}
+        cpApplyLanguage();
+      });
+    }
+    cpApplyLanguage();
+  }
 
   let supabaseClient = null;
   let visitorId = null;
@@ -182,11 +790,11 @@
   }
 
   function setVoteMessage(message) {
-    if ($("voteMessage")) $("voteMessage").textContent = message;
+    if ($("voteMessage")) cpSetText($("voteMessage"), message);
   }
 
   function showError(message) {
-    alert(message);
+    alert(cpTranslate(message));
   }
 
   // ==========================================
@@ -226,6 +834,7 @@
     `;
 
     subtitle.insertAdjacentElement("afterend", panel);
+    cpTranslateStatic(panel);
 
     $("likeButton").addEventListener("click", () => submitVote("like"));
     $("dislikeButton").addEventListener("click", () => submitVote("dislike"));
@@ -262,9 +871,9 @@
     currentVote = data ? data.vote : null;
 
     if ($("voteMessage")) {
-      $("voteMessage").textContent = currentVote
+      cpSetText($("voteMessage"), currentVote
         ? "¡Gracias! Tu voto está guardado."
-        : "¡Gracias por participar!";
+        : "¡Gracias por participar!");
     }
   }
 
@@ -361,7 +970,7 @@
       image.alt = "";
     }
     name.textContent = profile.name;
-    level.textContent = `${selectedElo} ELO · ${profile.level}`;
+    cpSetText(level, `${selectedElo} ELO · ${profile.level}`);
     box.hidden = false;
   }
 
@@ -380,6 +989,8 @@
 
     if (!list || !game) return;
 
+    const oldEmpty = list.querySelector(".empty-history");
+    if (oldEmpty) cpDynamicTexts.delete(oldEmpty);
     list.innerHTML = "";
 
     const history = game.history();
@@ -387,7 +998,7 @@
     if (!history.length) {
       const empty = document.createElement("p");
       empty.className = "empty-history";
-      empty.textContent = "Todavía no hay jugadas.";
+      cpSetText(empty, "Todavía no hay jugadas.");
       list.appendChild(empty);
       return;
     }
@@ -448,6 +1059,7 @@
         '<button id="cpResultMenu" type="button">Volver al menú principal</button>';
       resultDialog.addEventListener("cancel", event => event.preventDefault());
       document.body.appendChild(resultDialog);
+      cpTranslateStatic(resultDialog);
     }
     if (resultDialog.open) return;
     const personal = mode === "bot" || mode === "online";
@@ -460,8 +1072,8 @@
       resignation:"Rendición",abandonment:"Abandono",completed:"Partida finalizada",unknown:"Partida finalizada"};
     resultDialog.dataset.result = kind;
     $("cpResultIcon").textContent = kind === "win" || kind === "winner" ? "🏆" : kind === "loss" ? "♟" : kind === "draw" ? "🤝" : "♟";
-    $("cpResultReason").textContent = reasons[reason] || reasons.unknown;
-    $("cpResultTitle").textContent = kind === "draw" && !personal ? "¡Empate!" : titles[kind];
+    cpSetText($("cpResultReason"), reasons[reason] || reasons.unknown);
+    cpSetText($("cpResultTitle"), kind === "draw" && !personal ? "¡Empate!" : titles[kind]);
     const button = $("cpResultMenu");
     button.disabled = false;
     button.onclick = async () => {
@@ -481,21 +1093,21 @@
     if (!statusElement || !game) return;
 
     if (game.in_checkmate()) {
-      statusElement.textContent = "¡Jaque mate! Ganaron las " +
-        (game.turn() === "w" ? "negras" : "blancas") + ".";
+      cpSetText(statusElement, "¡Jaque mate! Ganaron las " +
+        (game.turn() === "w" ? "negras" : "blancas") + ".");
       if (mode !== "online") showGameResult("checkmate", game.turn() === "w" ? "b" : "w");
 
     } else if (game.in_draw()) {
-      statusElement.textContent = "¡Empate!";
+      cpSetText(statusElement, "¡Empate!");
       if (mode !== "online") showGameResult("draw", null);
 
     } else if (game.in_check()) {
-      statusElement.textContent = "¡Jaque!";
+      cpSetText(statusElement, "¡Jaque!");
 
     } else {
-      statusElement.textContent = game.turn() === "w"
+      cpSetText(statusElement, game.turn() === "w"
         ? "Turno de las blancas"
-        : "Turno de las negras";
+        : "Turno de las negras");
     }
   }
   
@@ -782,9 +1394,9 @@
         updateClockDisplay();
         stopClock();
         const status = $("status");
-        if (status) status.textContent = whiteTime <= 0
+        if (status) cpSetText(status, whiteTime <= 0
           ? "¡Se acabó el tiempo de las blancas!"
-          : "¡Se acabó el tiempo de las negras!";
+          : "¡Se acabó el tiempo de las negras!");
         showGameResult("timeout", whiteTime <= 0 ? "b" : "w");
       }
     }, 1000);
@@ -920,7 +1532,7 @@
 
   function showOnlineEndMessage(message) {
     const status = $("status") || $("gameStatus") || $("turnStatus");
-    if (status) status.textContent = message;
+    if (status) cpSetText(status, message);
     setOnlineStatus(message);
   }
 
@@ -997,7 +1609,7 @@
       gameScreen.appendChild(label);
     }
     label.hidden = mode !== "online";
-    label.textContent = message;
+    cpSetText(label, message);
   }
 
   function syncOnlineRow(row) {
@@ -1117,9 +1729,9 @@
     const button = document.createElement("button");
     button.id = "onlineResignButton";
     button.type = "button";
-    button.textContent = "Resignar";
+    cpSetText(button, "Resignar");
     button.addEventListener("click", async () => {
-      if (!confirm("¿Seguro que quieres resignar? Tu oponente ganará.")) return;
+      if (!confirm(cpTranslate("¿Seguro que quieres resignar? Tu oponente ganará."))) return;
       button.disabled = true;
       await finishOnlineGame("resignation", onlinePlayerColor);
       button.disabled = false;
@@ -1155,15 +1767,15 @@
     }
     game = new window.Chess();
     if ($("gameModeTitle")) {
-      $("gameModeTitle").textContent = mode === "bot"
+      cpSetText($("gameModeTitle"), mode === "bot"
         ? "CHESS PLAY — CONTRA EL BOT"
-        : "CHESS PLAY — DOS JUGADORES";
+        : "CHESS PLAY — DOS JUGADORES");
     }
     if ($("selectedElo")) {
       const profile = botProfiles[selectedElo];
-      $("selectedElo").textContent = mode === "bot"
+      cpSetText($("selectedElo"), mode === "bot"
         ? `Rival: ${profile ? profile.name + " · " : ""}${selectedElo} ELO`
-        : "Partida entre amigos";
+        : "Partida entre amigos");
     }
     showScreen(gameScreen);
     showOnlineResignButton(false);
@@ -1232,7 +1844,7 @@
     if (soundButton) {
       soundButton.addEventListener("click", () => {
         soundEnabled = !soundEnabled;
-        soundButton.textContent = soundEnabled ? "🔊 Sonido: SÍ" : "🔇 Sonido: NO";
+        cpSetText(soundButton, soundEnabled ? "🔊 Sonido: SÍ" : "🔇 Sonido: NO");
         soundButton.setAttribute("aria-pressed", String(soundEnabled));
       });
     }
@@ -1282,7 +1894,7 @@
   // ==========================================
 
   function setOnlineStatus(message) {
-    if ($("onlineStatus")) $("onlineStatus").textContent = message;
+    if ($("onlineStatus")) cpSetText($("onlineStatus"), message);
   }
 
   function prepareGameLink() {
@@ -1496,11 +2108,11 @@
 
     game = new window.Chess();
     if (data.fen) game.load(data.fen);
-    if ($("gameModeTitle")) $("gameModeTitle").textContent = "🌎 CHESS PLAY — EN LÍNEA";
+    if ($("gameModeTitle")) cpSetText($("gameModeTitle"), "🌎 CHESS PLAY — EN LÍNEA");
     if ($("selectedElo")) {
-      $("selectedElo").textContent = onlinePlayerColor === "w"
+      cpSetText($("selectedElo"), onlinePlayerColor === "w"
         ? "Juegas con blancas"
-        : "Juegas con negras";
+        : "Juegas con negras");
     }
 
     try {
@@ -1708,6 +2320,7 @@
     gameScreen = $("gameScreen");
     onlineMenu = $("onlineMenu");
     game = new window.Chess();
+    cpInitializeLanguage();
     initializeMenuButtons();
     initializeSettings();
     initializeOnlineMenu();
